@@ -1,0 +1,350 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="KaamKit India - Free online calculators, image tools, PDF tools and business utilities.">
+<title>KaamKit India - Free Online Tools</title>
+<style>
+:root {
+  --blue:#2563eb;
+  --purple:#7048e8;
+  --ink:#172033;
+  --muted:#68748a;
+  --line:#e9edf4;
+  --bg:#f7f9fd;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Inter,Arial,sans-serif;
+  color:var(--ink);background:#fff;
+}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+header{
+  height:76px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 max(calc((100% - 1160px)/2),5%);
+  position:sticky;top:0;background:#ffffffed;
+  backdrop-filter:blur(12px);z-index:10;
+}
+.logo{font-size:25px;font-weight:850;letter-spacing:-1px}
+.logo span{color:var(--blue)}
+nav{display:flex;align-items:center;gap:27px}
+nav a{font-size:14px;color:#475467;font-weight:600}
+nav a:hover{color:var(--blue)}
+select{
+  border:1px solid var(--line);border-radius:10px;
+  padding:9px;background:white;color:var(--ink);
+}
+.hero{
+  padding:90px 20px 70px;text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,#e8edff 0%,#fff 65%);
+}
+.pill{
+  display:inline-block;padding:8px 14px;border-radius:30px;
+  background:#e9efff;color:#3159ce;font-size:12px;
+  font-weight:750;letter-spacing:.5px;
+}
+h1{
+  font-size:clamp(38px,6vw,65px);line-height:1.1;
+  letter-spacing:-2.8px;margin:22px auto 16px;
+  max-width:800px;
+}
+.gradient{
+  background:linear-gradient(100deg,#2563eb,#8554df);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);font-size:17px;line-height:1.7}
+.search{
+  display:flex;max-width:600px;margin:32px auto 18px;
+  background:white;padding:7px;border:1px solid #e5eaf3;
+  border-radius:15px;box-shadow:0 12px 35px #233c7210;
+}
+.search input{
+  border:0;outline:0;flex:1;min-width:0;
+  padding:12px;font-size:15px;
+}
+.search button,.primary{
+  background:var(--blue);color:white;border:0;
+  border-radius:10px;padding:13px 23px;font-weight:700;
+  cursor:pointer;
+}
+.hero small{color:#8490a4}
+main{max-width:1160px;margin:auto;padding:35px 22px 80px}
+.section-head{
+  display:flex;align-items:end;justify-content:space-between;
+  gap:15px;margin:30px 0 22px;
+}
+.section-head h2{font-size:27px;letter-spacing:-.8px;margin:0}
+.section-head p{color:var(--muted);margin:7px 0 0;font-size:14px}
+.tools{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:17px;
+}
+.card{
+  border:1px solid var(--line);border-radius:17px;
+  padding:22px;background:white;transition:.2s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px #1e3a6b10;border-color:#cbd8ff;
+}
+.tool-icon{
+  width:47px;height:47px;display:grid;place-items:center;
+  background:#edf2ff;border-radius:13px;font-size:23px;
+}
+.card h3{font-size:16px;margin:17px 0 8px}
+.card p{font-size:13px;line-height:1.6;color:var(--muted);min-height:42px}
+.tag{font-size:11px;color:#28734d;font-weight:700}
+.empty{
+  display:none;padding:30px;text-align:center;
+  color:var(--muted);border:1px dashed var(--line);
+  border-radius:14px;margin-top:15px;
+}
+.features{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;margin-top:65px;
+}
+.feature{
+  background:var(--bg);border-radius:16px;padding:24px;
+}
+.feature strong{display:block;margin:12px 0 8px}
+.feature p{color:var(--muted);font-size:14px;line-height:1.6}
+footer{
+  border-top:1px solid var(--line);padding:35px 20px;
+  text-align:center;color:var(--muted);font-size:13px;
+}
+footer a{margin:0 9px;color:#475467}
+@media(max-width:800px){
+  .tools{grid-template-columns:repeat(2,1fr)}
+  nav{gap:12px}nav a{font-size:12px}
+}
+@media(max-width:520px){
+  header{height:auto;padding:16px 18px;flex-wrap:wrap;gap:12px}
+  nav{order:3;width:100%;justify-content:space-between}
+  .hero{padding:65px 16px 50px}
+  h1{letter-spacing:-1.5px}
+  .tools{grid-template-columns:1fr 1fr;gap:10px}
+  .card{padding:15px}
+  .features{grid-template-columns:1fr}
+  .search button{padding:11px 14px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#">KaamKit<span>.</span></a>
+  <nav>
+    <a href="#home" data-i="home">Home</a>
+    <a href="#tools" data-i="tools">All Tools</a>
+    <a href="#business" data-i="business">Business</a>
+    <select id="language" aria-label="Choose language">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी</option>
+      <option value="gu">ગુજરાતી</option>
+    </select>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <span class="pill">✦ YOUR EVERYDAY DIGITAL TOOLKIT</span>
+  <h1 id="headline">Everything you need,<br><span class="gradient">all in one place.</span></h1>
+  <p id="subhead">Free online tools to make your daily work faster and easier.</p>
+  <div class="search">
+    <input id="searchInput" type="search"
+      placeholder="Search for a tool..." aria-label="Search tools">
+    <button id="searchButton">Search</button>
+  </div>
+  <small id="searchHint">Free tools · Simple to use · No software installation</small>
+</section>
+
+<main id="tools">
+  <div class="section-head">
+    <div>
+      <h2 id="popularTitle">Popular Tools</h2>
+      <p id="popularSub">Useful tools for your everyday work.</p>
+    </div>
+  </div>
+
+  <div class="tools" id="toolGrid">
+    <article class="card" data-name="GST Calculator जीएसटी કેલ્ક્યુલેટર जीएसटी कैलकुलेटर">
+      <div class="tool-icon">🧮</div>
+      <h3 data-en="GST Calculator" data-hi="GST कैलकुलेटर" data-gu="GST કેલ્ક્યુલેટર">GST Calculator</h3>
+      <p data-en="Calculate GST and total amount easily." data-hi="GST और कुल राशि की गणना करें।" data-gu="GST અને કુલ રકમની સરળ ગણતરી કરો.">Calculate GST and total amount easily.</p>
+      <span class="tag">FREE TOOL</span>
+    </article>
+
+    <article class="card" data-name="Invoice Maker बिल इनवॉइस મેકર ઇનવૉઇસ">
+      <div class="tool-icon">🧾</div>
+      <h3 data-en="Invoice Maker" data-hi="Invoice Maker" data-gu="ઇનવૉઇસ મેકર">Invoice Maker</h3>
+      <p data-en="Create professional invoices for your business." data-hi="अपने बिजनेस के लिए प्रोफेशनल बिल बनाएं।" data-gu="તમારા બિઝનેસ માટે પ્રોફેશનલ બિલ બનાવો.">Create professional invoices for your business.</p>
+      <span class="tag">FREE TOOL</span>
+    </article>
+
+    <article class="card" data-name="Image Compressor फोटो कंप्रेसર ઇમેજ કોમ્પ્રેસર">
+      <div class="tool-icon">🖼️</div>
+      <h3 data-en="Image Compressor" data-hi="Image Compressor" data-gu="ઇમેજ કોમ્પ્રેસર">Image Compressor</h3>
+      <p data-en="Reduce image file size quickly." data-hi="फोटो का फाइल साइज कम करें।" data-gu="ફોટાનું ફાઇલ સાઇઝ ઓછું કરો.">Reduce image file size quickly.</p>
+      <span class="tag">FREE TOOL</span>
+    </article>
+
+    <article class="card" data-name="QR Code Generator क्यूआर કોડ જનરેટર">
+      <div class="tool-icon">▦</div>
+      <h3 data-en="QR Code Generator" data-hi="QR Code Generator" data-gu="QR કોડ જનરેટર">QR Code Generator</h3>
+      <p data-en="Create QR codes for links and text." data-hi="लिंक और टेक्स्ट के लिए QR कोड बनाएं।" data-gu="લિંક અને ટેક્સ્ટ માટે QR કોડ બનાવો.">Create QR codes for links and text.</p>
+      <span class="tag">FREE TOOL</span>
+    </article>
+
+    <article class="card" data-name="PDF Merger पीडीएफ જોડો પીડીએફ મર્જર">
+      <div class="tool-icon">📄</div>
+      <h3 data-en="PDF Merger" data-hi="PDF Merger" data-gu="PDF મર્જર">PDF Merger</h3>
+      <p data-en="Combine multiple PDF files into one." data-hi="कई PDF फाइलों को एक में जोड़ें।" data-gu="ઘણી PDF ફાઇલોને એકમાં જોડો.">Combine multiple PDF files into one.</p>
+      <span class="tag">COMING SOON</span>
+    </article>
+
+    <article class="card" data-name="EMI Calculator ईएमआई કેલ્ક્યુલેટર">
+      <div class="tool-icon">💰</div>
+      <h3 data-en="EMI Calculator" data-hi="EMI Calculator" data-gu="EMI કેલ્ક્યુલેટર">EMI Calculator</h3>
+      <p data-en="Estimate your monthly loan payments." data-hi="मासिक लोन की किस्त का अनुमान लगाएं।" data-gu="તમારા માસિક લોન હપ્તાની ગણતરી કરો.">Estimate your monthly loan payments.</p>
+      <span class="tag">COMING SOON</span>
+    </article>
+
+    <article class="card" data-name="Image Resizer ફોટો રિસાઇઝર इमेज रिसाइजर">
+      <div class="tool-icon">📐</div>
+      <h3 data-en="Image Resizer" data-hi="Image Resizer" data-gu="ઇમેજ રિસાઇઝર">Image Resizer</h3>
+      <p data-en="Resize images to your required dimensions." data-hi="फोटो का साइज बदलें।" data-gu="ફોટાને જરૂરી માપમાં બદલો.">Resize images to your required dimensions.</p>
+      <span class="tag">COMING SOON</span>
+    </article>
+
+    <article class="card" data-name="Profit Calculator નફા કેલ્ક્યુલેટર प्रॉफिट कैलकुलेटर">
+      <div class="tool-icon">📈</div>
+      <h3 data-en="Profit Calculator" data-hi="Profit Calculator" data-gu="નફા કેલ્ક્યુલેટર">Profit Calculator</h3>
+      <p data-en="Calculate business profit and margin." data-hi="बिजनेस का मुनाफा और मार्जिन जानें।" data-gu="બિઝનેસનો નફો અને માર્જિન જાણો.">Calculate business profit and margin.</p>
+      <span class="tag">COMING SOON</span>
+    </article>
+  </div>
+  <div class="empty" id="empty">No matching tools found.</div>
+
+  <section class="features" id="business">
+    <div class="feature">
+      <div class="tool-icon">⚡</div>
+      <strong id="f1">Fast & Simple</strong>
+      <p id="f1p">Easy-to-use tools designed to save your time.</p>
+    </div>
+    <div class="feature">
+      <div class="tool-icon">🔒</div>
+      <strong id="f2">Privacy First</strong>
+      <p id="f2p">We aim to process your files safely in your browser whenever possible.</p>
+    </div>
+    <div class="feature">
+      <div class="tool-icon">🌍</div>
+      <strong id="f3">Made for Everyone</strong>
+      <p id="f3p">Useful digital tools for people and businesses across India.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo">KaamKit<span>.</span></div>
+  <p id="footText">Your everyday digital toolkit.</p>
+  <p>
+    <a href="#home">Home</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </p>
+  <p>© <span id="year"></span> KaamKit India. All rights reserved.</p>
+</footer>
+
+<script>
+const translations = {
+ en:{
+  home:"Home",tools:"All Tools",business:"Business",
+  headline:'Everything you need,<br><span class="gradient">all in one place.</span>',
+  subhead:"Free online tools to make your daily work faster and easier.",
+  search:"Search",placeholder:"Search for a tool...",
+  hint:"Free tools · Simple to use · No software installation",
+  popular:"Popular Tools",popularSub:"Useful tools for your everyday work.",
+  empty:"No matching tools found.",
+  f1:"Fast & Simple",f1p:"Easy-to-use tools designed to save your time.",
+  f2:"Privacy First",f2p:"We aim to process your files safely in your browser whenever possible.",
+  f3:"Made for Everyone",f3p:"Useful digital tools for people and businesses across India.",
+  foot:"Your everyday digital toolkit."
+ },
+ hi:{
+  home:"होम",tools:"सभी टूल्स",business:"बिजनेस",
+  headline:'आपकी हर जरूरत,<br><span class="gradient">एक ही जगह।</span>',
+  subhead:"आपके रोजमर्रा के काम को आसान बनाने वाले मुफ्त ऑनलाइन टूल्स।",
+  search:"खोजें",placeholder:"कोई टूल खोजें...",
+  hint:"मुफ्त टूल्स · आसान इस्तेमाल · इंस्टॉलेशन की जरूरत नहीं",
+  popular:"लोकप्रिय टूल्स",popularSub:"आपके रोजमर्रा के काम के उपयोगी टूल्स।",
+  empty:"कोई टूल नहीं मिला।",
+  f1:"तेज और आसान",f1p:"आपका समय बचाने के लिए आसान टूल्स।",
+  f2:"प्राइवेसी पहले",f2p:"जहां संभव हो, आपकी फाइलें ब्राउजर में ही प्रोसेस करने का प्रयास।",
+  f3:"सबके लिए",f3p:"भारत के लोगों और बिजनेस के लिए उपयोगी डिजिटल टूल्स।",
+  foot:"आपके रोजमर्रा के डिजिटल टूल्स।"
+ },
+ gu:{
+  home:"હોમ",tools:"બધાં ટૂલ્સ",business:"બિઝનેસ",
+  headline:'તમારી દરેક જરૂરિયાત,<br><span class="gradient">એક જ જગ્યાએ.</span>',
+  subhead:"તમારા રોજિંદા કામને સરળ અને ઝડપી બનાવતાં મફત ઓનલાઇન ટૂલ્સ.",
+  search:"શોધો",placeholder:"કોઈ ટૂલ શોધો...",
+  hint:"મફત ટૂલ્સ · સરળ ઉપયોગ · ઇન્સ્ટોલેશનની જરૂર નથી",
+  popular:"લોકપ્રિય ટૂલ્સ",popularSub:"તમારા રોજિંદા કામ માટે ઉપયોગી ટૂલ્સ.",
+  empty:"કોઈ ટૂલ મળ્યું નથી.",
+  f1:"ઝડપી અને સરળ",f1p:"તમારો સમય બચાવવા માટે સરળ ટૂલ્સ.",
+  f2:"પ્રાઇવસી પ્રથમ",f2p:"શક્ય હોય ત્યાં તમારી ફાઇલો બ્રાઉઝરમાં જ પ્રોસેસ કરવાનો પ્રયાસ.",
+  f3:"દરેક માટે",f3p:"ભારતના લોકો અને બિઝનેસ માટે ઉપયોગી ડિજિટલ ટૂલ્સ.",
+  foot:"તમારા રોજિંદા ડિજિટલ ટૂલ્સ."
+ }
+};
+
+const language = document.getElementById("language");
+function setLanguage(lang){
+ const t=translations[lang];
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i]").forEach(el=>{
+  el.textContent=t[el.dataset.i];
+ });
+ document.getElementById("headline").innerHTML=t.headline;
+ document.getElementById("subhead").textContent=t.subhead;
+ document.getElementById("searchButton").textContent=t.search;
+ document.getElementById("searchInput").placeholder=t.placeholder;
+ document.getElementById("searchHint").textContent=t.hint;
+ document.getElementById("popularTitle").textContent=t.popular;
+ document.getElementById("popularSub").textContent=t.popularSub;
+ document.getElementById("empty").textContent=t.empty;
+ ["f1","f1p","f2","f2p","f3","f3p"].forEach(id=>{
+  document.getElementById(id).textContent=t[id];
+ });
+ document.getElementById("footText").textContent=t.foot;
+ document.querySelectorAll(".card h3,.card p").forEach(el=>{
+  el.textContent=el.dataset[lang];
+ });
+}
+language.addEventListener("change",()=>setLanguage(language.value));
+
+function searchTools(){
+ const q=document.getElementById("searchInput").value.trim().toLowerCase();
+ let count=0;
+ document.querySelectorAll(".card").forEach(card=>{
+  const match=(card.innerText+" "+card.dataset.name).toLowerCase().includes(q);
+  card.style.display=match?"block":"none";
+  if(match)count++;
+ });
+ document.getElementById("empty").style.display=count?"none":"block";
+}
+document.getElementById("searchButton").addEventListener("click",searchTools);
+document.getElementById("searchInput").addEventListener("input",searchTools);
+document.getElementById("searchInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")searchTools();
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+setLanguage("en");
+</script>
+</body>
+</html>
