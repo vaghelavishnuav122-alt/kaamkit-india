@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free GST Calculator for India. Calculate GST, CGST, SGST and IGST instantly.">
+<title>GST Calculator - KaamKit India</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fc;color:#172033}
+header{background:white;padding:18px 6%;border-bottom:1px solid #e5eaf2}
+.logo{font-size:24px;font-weight:800;color:#172033;text-decoration:none}
+.logo span{color:#2563eb}
+.container{max-width:680px;margin:45px auto;padding:20px}
+.card{background:white;padding:30px;border-radius:18px;box-shadow:0 8px 30px #17203312}
+h1{margin:0 0 10px;font-size:30px}
+.sub{color:#68748a;line-height:1.6;margin-bottom:25px}
+label{display:block;font-weight:700;margin:17px 0 8px}
+input,select{width:100%;padding:14px;border:1px solid #dce2ed;border-radius:10px;font-size:16px;background:white}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#2563eb;color:white;font-size:16px;font-weight:700;margin-top:22px;cursor:pointer}
+.result{display:none;margin-top:25px;background:#eff4ff;padding:20px;border-radius:12px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #dce5fa}
+.total{font-size:21px;font-weight:800;color:#174acb}
+.note{font-size:12px;color:#68748a;line-height:1.6;margin-top:20px}
+.back{display:inline-block;margin-top:20px;color:#2563eb;text-decoration:none;font-weight:700}
+@media(max-width:520px){.container{margin:20px auto;padding:12px}.card{padding:22px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">KaamKit<span>.</span></a>
+</header>
+
+<main class="container">
+<div class="card">
+<h1>GST Calculator</h1>
+<p class="sub">Calculate GST, CGST, SGST and IGST instantly.</p>
+
+<label for="amount">Amount (₹)</label>
+<input id="amount" type="number" min="0" step="0.01" placeholder="Enter amount">
+
+<label for="rate">GST Rate</label>
+<select id="rate">
+<option value="5">5%</option>
+<option value="12">12%</option>
+<option value="18" selected>18%</option>
+<option value="28">28%</option>
+</select>
+
+<label for="mode">Amount Type</label>
+<select id="mode">
+<option value="exclusive">GST Exclusive (Add GST)</option>
+<option value="inclusive">GST Inclusive (GST already included)</option>
+</select>
+
+<label for="taxType">Transaction Type</label>
+<select id="taxType">
+<option value="intra">Within State (CGST + SGST)</option>
+<option value="inter">Outside State (IGST)</option>
+</select>
+
+<button onclick="calculateGST()">Calculate GST</button>
+
+<div class="result" id="result">
+<div class="line"><span>Original Amount</span><strong id="base">₹0.00</strong></div>
+<div class="line"><span>CGST</span><strong id="cgst">₹0.00</strong></div>
+<div class="line"><span>SGST</span><strong id="sgst">₹0.00</strong></div>
+<div class="line"><span>IGST</span><strong id="igst">₹0.00</strong></div>
+<div class="line total"><span>Total Amount</span><strong id="total">₹0.00</strong></div>
+</div>
+
+<p class="note">This calculator provides an estimate based on the GST rate selected. Confirm the applicable GST rate and tax treatment for your transaction before issuing an invoice.</p>
+<a class="back" href="index.html">← Back to Home</a>
+</div>
+</main>
+
+<script>
+function money(value){
+ return "₹" + value.toLocaleString("en-IN",{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ });
+}
+
+function calculateGST(){
+ const amount = Number(document.getElementById("amount").value);
+ const rate = Number(document.getElementById("rate").value);
+ const mode = document.getElementById("mode").value;
+ const taxType = document.getElementById("taxType").value;
+
+ if(!Number.isFinite(amount) || amount <= 0){
+  alert("Please enter an amount greater than zero.");
+  return;
+ }
+
+ let base, gst, total;
+
+ if(mode === "exclusive"){
+  base = amount;
+  gst = base * rate / 100;
+  total = base + gst;
+ }else{
+  total = amount;
+  base = total / (1 + rate / 100);
+  gst = total - base;
+ }
+
+ let cgst = 0, sgst = 0, igst = 0;
+
+ if(taxType === "intra"){
+  cgst = gst / 2;
+  sgst = gst / 2;
+ }else{
+  igst = gst;
+ }
+
+ document.getElementById("base").textContent = money(base);
+ document.getElementById("cgst").textContent = money(cgst);
+ document.getElementById("sgst").textContent = money(sgst);
+ document.getElementById("igst").textContent = money(igst);
+ document.getElementById("total").textContent = money(total);
+ document.getElementById("result").style.display = "block";
+}
+</script>
+</body>
+</html>
