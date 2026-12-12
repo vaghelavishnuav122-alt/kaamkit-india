@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GST Calculator - KaamKit India</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#172033;padding:20px}
+.container{max-width:600px;margin:35px auto;background:white;padding:28px;border-radius:18px;box-shadow:0 8px 30px #00000012}
+h1{text-align:center;color:#2458d3;margin-top:0}
+p{text-align:center;color:#68738a}
+label{display:block;font-weight:bold;margin:18px 0 8px}
+input,select{width:100%;padding:13px;border:1px solid #d8deea;border-radius:9px;font-size:16px}
+button{padding:13px;border:0;border-radius:9px;background:#2458d3;color:white;font-size:16px;cursor:pointer}
+button:hover{background:#1743ad}
+.buttons{display:flex;gap:10px;margin-top:20px}
+.buttons button{flex:1}
+.reset{background:#64748b}
+.results{margin-top:24px;background:#f1f5ff;padding:18px;border-radius:12px}
+.result{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #dce4f5}
+.total{font-size:21px;font-weight:bold;color:#1743ad;border:0}
+.back{display:block;text-align:center;margin-top:22px;color:#2458d3;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>GST Calculator</h1>
+<p>Calculate GST instantly with KaamKit India</p>
+
+<label>Enter Amount (₹)</label>
+<input type="number" id="amount" placeholder="Enter amount" min="0" step="0.01">
+
+<label>GST Rate</label>
+<select id="rate">
+<option value="5">5%</option>
+<option value="12">12%</option>
+<option value="18" selected>18%</option>
+<option value="28">28%</option>
+</select>
+
+<label>Calculation Type</label>
+<select id="type">
+<option value="exclusive">GST Exclusive (Add GST)</option>
+<option value="inclusive">GST Inclusive (GST included)</option>
+</select>
+
+<div class="buttons">
+<button onclick="calculate()">Calculate GST</button>
+<button class="reset" onclick="resetForm()">Reset</button>
+</div>
+
+<div class="results" id="results" style="display:none">
+<div class="result"><span>Original Amount</span><strong id="base"></strong></div>
+<div class="result"><span>GST Amount</span><strong id="gst"></strong></div>
+<div class="result"><span>CGST</span><strong id="cgst"></strong></div>
+<div class="result"><span>SGST</span><strong id="sgst"></strong></div>
+<div class="result total"><span>Final Amount</span><strong id="final"></strong></div>
+</div>
+
+<a class="back" href="index.html">← Back to KaamKit India</a>
+</div>
+
+<script>
+function money(n){
+ return "₹" + n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function calculate(){
+ const amount=parseFloat(document.getElementById("amount").value);
+ const rate=parseFloat(document.getElementById("rate").value);
+ const type=document.getElementById("type").value;
+ if(!Number.isFinite(amount)||amount<=0){
+  alert("Please enter a valid amount greater than zero.");
+  return;
+ }
+ let base,gst,total;
+ if(type==="exclusive"){
+  base=amount;
+  gst=base*rate/100;
+  total=base+gst;
+ }else{
+  total=amount;
+  base=total/(1+rate/100);
+  gst=total-base;
+ }
+ document.getElementById("base").textContent=money(base);
+ document.getElementById("gst").textContent=money(gst);
+ document.getElementById("cgst").textContent=money(gst/2);
+ document.getElementById("sgst").textContent=money(gst/2);
+ document.getElementById("final").textContent=money(total);
+ document.getElementById("results").style.display="block";
+}
+function resetForm(){
+ document.getElementById("amount").value="";
+ document.getElementById("rate").value="18";
+ document.getElementById("type").value="exclusive";
+ document.getElementById("results").style.display="none";
+}
+</script>
+</body>
+</html>
