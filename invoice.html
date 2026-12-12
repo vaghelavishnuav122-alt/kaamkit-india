@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice Maker - KaamKit India</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#f3f6fc;color:#172033;font-family:Arial,sans-serif}
+.container{max-width:950px;margin:25px auto;background:white;padding:28px;border-radius:16px;box-shadow:0 8px 30px #0001}
+h1{text-align:center;color:#2458d3;margin-top:0}
+.subtitle{text-align:center;color:#64748b;margin-bottom:28px}
+.section{margin-top:25px}
+h3{color:#2458d3;border-bottom:1px solid #e5eaf2;padding-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:7px}
+input,select{width:100%;padding:12px;border:1px solid #d5dce8;border-radius:8px;font-size:15px}
+input:focus,select:focus{outline:2px solid #b7cbff}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{padding:9px 5px;border-bottom:1px solid #e5eaf2;text-align:left}
+th{background:#f1f5ff;font-size:13px}
+td input{min-width:65px;padding:9px}
+.product{min-width:120px}
+.remove{background:#fee2e2;color:#b91c1c;padding:8px;border:0;border-radius:6px;cursor:pointer}
+button{border:0;border-radius:8px;padding:12px 17px;background:#2458d3;color:white;font-size:14px;cursor:pointer}
+button:hover{opacity:.88}
+.add{margin-top:12px;background:#e8efff;color:#2458d3}
+.summary{max-width:350px;margin:25px 0 0 auto;background:#f1f5ff;padding:18px;border-radius:10px}
+.line{display:flex;justify-content:space-between;padding:8px 0}
+.total{font-size:20px;font-weight:bold;color:#1743ad;border-top:1px solid #cbd5e1;padding-top:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.back{display:block;text-align:center;margin-top:25px;color:#2458d3;text-decoration:none}
+@media(max-width:600px){
+body{padding:8px}.container{padding:15px}
+.grid{grid-template-columns:1fr}
+table{font-size:12px}
+th,td{padding:5px 2px}
+td input{padding:7px;min-width:48px}
+.product{min-width:85px}
+}
+@media print{
+body{padding:0;background:white}
+.container{margin:0;padding:10px;max-width:none;box-shadow:none}
+.no-print,.back{display:none!important}
+input,select{border:0;padding:3px;background:transparent;appearance:none}
+h1{color:#172033}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>KaamKit Invoice Maker</h1>
+<p class="subtitle">Create professional invoices for your business</p>
+
+<div class="section">
+<h3>Business Details</h3>
+<div class="grid">
+<div><label>Business Name</label><input id="business" placeholder="Your Business Name"></div>
+<div><label>GSTIN (Optional)</label><input id="gstin" placeholder="GST Number"></div>
+<div><label>Business Address</label><input id="address" placeholder="Business Address"></div>
+<div><label>Phone Number</label><input id="phone" placeholder="Phone Number"></div>
+</div>
+</div>
+
+<div class="section">
+<h3>Invoice Details</h3>
+<div class="grid">
+<div><label>Invoice Number</label><input id="invoiceNo" value="INV-001"></div>
+<div><label>Invoice Date</label><input id="date" type="date"></div>
+</div>
+</div>
+
+<div class="section">
+<h3>Customer Details</h3>
+<div class="grid">
+<div><label>Customer Name</label><input id="customer" placeholder="Customer Name"></div>
+<div><label>Customer GSTIN (Optional)</label><input id="customerGstin" placeholder="Customer GSTIN"></div>
+<div><label>Customer Address</label><input id="customerAddress" placeholder="Customer Address"></div>
+<div><label>Customer Phone</label><input id="customerPhone" placeholder="Customer Phone"></div>
+</div>
+</div>
+
+<div class="section">
+<h3>Products / Services</h3>
+<div style="overflow-x:auto">
+<table>
+<thead><tr>
+<th>Product</th><th>Qty</th><th>Price (₹)</th><th>GST %</th><th>Total (₹)</th><th class="no-print">Remove</th>
+</tr></thead>
+<tbody id="items">
+<tr>
+<td><input class="product" placeholder="Product name"></td>
+<td><input class="qty" type="number" min="0" step="any" value="1" oninput="calculate()"></td>
+<td><input class="price" type="number" min="0" step="any" placeholder="0" oninput="calculate()"></td>
+<td><select class="gst" onchange="calculate()">
+<option value="0">0%</option>
+<option value="1">1%</option><option value="2">2%</option>
+<option value="3">3%</option><option value="4">4%</option>
+<option value="5" selected>5%</option><option value="6">6%</option>
+<option value="7">7%</option><option value="8">8%</option>
+<option value="9">9%</option><option value="10">10%</option>
+<option value="11">11%</option><option value="12">12%</option>
+<option value="13">13%</option><option value="14">14%</option>
+<option value="15">15%</option><option value="16">16%</option>
+<option value="17">17%</option><option value="18">18%</option>
+<option value="19">19%</option><option value="20">20%</option>
+<option value="21">21%</option><option value="22">22%</option>
+<option value="23">23%</option><option value="24">24%</option>
+<option value="25">25%</option><option value="26">26%</option>
+<option value="27">27%</option><option value="28">28%</option>
+<option value="29">29%</option><option value="30">30%</option>
+</select></td>
+<td class="rowTotal">₹0.00</td>
+<td class="no-print"><button class="remove" onclick="removeRow(this)">X</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+<button class="add no-print" onclick="addRow()">+ Add Product</button>
+</div>
+
+<div class="section">
+<h3>Tax Summary</h3>
+<div class="grid">
+<div><label>Tax Type</label>
+<select id="taxType" onchange="calculate()">
+<option value="intra">CGST + SGST (Same State)</option>
+<option value="inter">IGST (Other State)</option>
+</select>
+</div>
+</div>
+<div class="summary">
+<div class="line"><span>Subtotal</span><strong id="subtotal">₹0.00</strong></div>
+<div class="line"><span>CGST</span><strong id="cgst">₹0.00</strong></div>
+<div class="line"><span>SGST</span><strong id="sgst">₹0.00</strong></div>
+<div class="line"><span>IGST</span><strong id="igst">₹0.00</strong></div>
+<div class="line total"><span>Grand Total</span><strong id="grand">₹0.00</strong></div>
+</div>
+</div>
+
+<div class="actions no-print">
+<button onclick="calculate()">Calculate Total</button>
+<button onclick="window.print()">Download / Print PDF</button>
+<button style="background:#64748b" onclick="resetForm()">Reset Invoice</button>
+</div>
+
+<a href="index.html" class="back">← Back to KaamKit India</a>
+</div>
+
+<script>
+document.getElementById("date").value =
+new Date().toISOString().slice(0,10);
+
+function money(n){
+return "₹"+n.toLocaleString("en-IN",{
+minimumFractionDigits:2,maximumFractionDigits:2
+});
+}
+
+function addRow(){
+const row=document.querySelector("#items tr").cloneNode(true);
+row.querySelector(".product").value="";
+row.querySelector(".qty").value=1;
+row.querySelector(".price").value="";
+row.querySelector(".gst").value=5;
+row.querySelector(".rowTotal").textContent="₹0.00";
+document.getElementById("items").appendChild(row);
+calculate();
+}
+
+function removeRow(btn){
+const rows=document.querySelectorAll("#items tr");
+if(rows.length===1){
+alert("At least one product row is required.");
+return;
+}
+btn.closest("tr").remove();
+calculate();
+}
+
+function calculate(){
+let subtotal=0,totalTax=0;
+document.querySelectorAll("#items tr").forEach(row=>{
+const qty=Math.max(0,Number(row.querySelector(".qty").value)||0);
+const price=Math.max(0,Number(row.querySelector(".price").value)||0);
+const rate=Number(row.querySelector(".gst").value)||0;
+const base=qty*price;
+const tax=base*rate/100;
+subtotal+=base;
+totalTax+=tax;
+row.querySelector(".rowTotal").textContent=money(base+tax);
+});
+const intra=document.getElementById("taxType").value==="intra";
+document.getElementById("subtotal").textContent=money(subtotal);
+document.getElementById("cgst").textContent=money(intra?totalTax/2:0);
+document.getElementById("sgst").textContent=money(intra?totalTax/2:0);
+document.getElementById("igst").textContent=money(intra?0:totalTax);
+document.getElementById("grand").textContent=money(subtotal+totalTax);
+}
+
+function resetForm(){
+if(!confirm("Reset all invoice details?"))return;
+document.querySelectorAll("input").forEach(input=>{
+if(input.id==="date")input.value=new Date().toISOString().slice(0,10);
+else if(input.id==="invoiceNo")input.value="INV-001";
+else input.value="";
+});
+document.getElementById("taxType").value="intra";
+const items=document.getElementById("items");
+items.innerHTML="";
+addRow();
+calculate();
+}
+calculate();
+</script>
+</body>
+</html>
